@@ -2,6 +2,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Microsoft.Extensions.Options;
 
 namespace Crumpled.VerifyOwnership.Dns.Cloudflare;
@@ -95,6 +96,7 @@ public class CloudflareDnsProvider : IDnsProvider
         Name = result.Name.TrimEnd('.'),
         Value = type == DnsRecordType.Txt ? Unquote(result.Content) : result.Content.TrimEnd('.'),
         Comment = string.IsNullOrWhiteSpace(result.Comment) ? null : result.Comment,
+        CreatedOn = result.CreatedOn,
     };
 
     private static string Quote(string value) =>
@@ -209,5 +211,5 @@ public class CloudflareDnsProvider : IDnsProvider
 
     private sealed record ZoneResult(string Id, string Name);
 
-    private sealed record RecordResult(string Id, string Name, string Content, string? Comment = null);
+    private sealed record RecordResult(string Id, string Name, string Content, string? Comment = null, [property: JsonPropertyName("created_on")] DateTimeOffset? CreatedOn = null);
 }

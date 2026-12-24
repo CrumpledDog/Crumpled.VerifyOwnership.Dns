@@ -53,4 +53,7 @@ public sealed record DnsRecord
 
     /// <summary>An optional note to store with the record, for providers that support comments.</summary>
     public string? Comment { get; init; }
+
+    /// <summary>When the DNS host says the record was created, if it says.</summary>
+    public DateTimeOffset? CreatedOn { get; init; }
 }
