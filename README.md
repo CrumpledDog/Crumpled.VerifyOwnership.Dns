@@ -9,7 +9,7 @@ Bing Webmaster Tools use to verify a domain.
 | `Crumpled.VerifyOwnership.Dns.Cloudflare` | Cloudflare DNS |
 | `Crumpled.VerifyOwnership.Dns.Abstractions` | The interface providers implement |
 
-Providers support Umbraco 17, 18 and 19 and are versioned on their own, not in step with the core package.
+Providers support Umbraco 17, 18 and 19 and each have their own version: neither follows the other, nor the core package.
 
 ## Cloudflare
 
