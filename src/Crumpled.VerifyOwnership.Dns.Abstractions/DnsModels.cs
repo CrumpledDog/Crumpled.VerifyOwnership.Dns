@@ -31,6 +31,9 @@ public sealed record DnsRecordDraft
 
     /// <summary>The value, without any surrounding quotes.</summary>
     public required string Value { get; init; }
+
+    /// <summary>An optional note to store with the record, for providers that support comments.</summary>
+    public string? Comment { get; init; }
 }
 
 /// <summary>A record that exists in a zone.</summary>
@@ -47,4 +50,7 @@ public sealed record DnsRecord
 
     /// <summary>The value, without any surrounding quotes.</summary>
     public required string Value { get; init; }
+
+    /// <summary>An optional note to store with the record, for providers that support comments.</summary>
+    public string? Comment { get; init; }
 }

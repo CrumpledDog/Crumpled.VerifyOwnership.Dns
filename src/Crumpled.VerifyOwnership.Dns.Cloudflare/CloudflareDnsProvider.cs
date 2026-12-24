@@ -26,6 +26,8 @@ public class CloudflareDnsProvider : IDnsProvider
 
     public bool IsConfigured => !string.IsNullOrWhiteSpace(_options.CurrentValue.ApiToken);
 
+    public bool SupportsComments => true;
+
     public async Task<IReadOnlyList<DnsZone>> GetZonesAsync(CancellationToken cancellationToken = default)
     {
         var zones = await GetAllPagesAsync<ZoneResult>("zones?per_page=50", cancellationToken);
@@ -52,14 +54,18 @@ public class CloudflareDnsProvider : IDnsProvider
 
     public async Task<DnsRecord> CreateRecordAsync(string zoneId, DnsRecordDraft record, CancellationToken cancellationToken = default)
     {
-        var body = new
+        var body = new Dictionary<string, object>
         {
-            type = TypeName(record.Type),
-            name = record.Name,
-            content = record.Type == DnsRecordType.Txt ? Quote(record.Value) : record.Value,
-            ttl = 1, // Cloudflare's "automatic"
-            proxied = false,
+            ["type"] = TypeName(record.Type),
+            ["name"] = record.Name,
+            ["content"] = record.Type == DnsRecordType.Txt ? Quote(record.Value) : record.Value,
+            ["ttl"] = 1, // Cloudflare's "automatic"
+            ["proxied"] = false,
         };
+        if (!string.IsNullOrWhiteSpace(record.Comment))
+        {
+            body["comment"] = record.Comment.Trim();
+        }
 
         using var request = new HttpRequestMessage(HttpMethod.Post, RecordsPath(zoneId)) { Content = JsonContent.Create(body, options: Json) };
         var response = await SendAsync<RecordResult>(request, cancellationToken);
@@ -88,6 +94,7 @@ public class CloudflareDnsProvider : IDnsProvider
         Type = type,
         Name = result.Name.TrimEnd('.'),
         Value = type == DnsRecordType.Txt ? Unquote(result.Content) : result.Content.TrimEnd('.'),
+        Comment = string.IsNullOrWhiteSpace(result.Comment) ? null : result.Comment,
     };
 
     private static string Quote(string value) =>
@@ -202,5 +209,5 @@ public class CloudflareDnsProvider : IDnsProvider
 
     private sealed record ZoneResult(string Id, string Name);
 
-    private sealed record RecordResult(string Id, string Name, string Content);
+    private sealed record RecordResult(string Id, string Name, string Content, string? Comment = null);
 }
