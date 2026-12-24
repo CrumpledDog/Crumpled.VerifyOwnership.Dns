@@ -67,6 +67,21 @@ public class CloudflareDnsProviderTests
         Assert.Contains("\"proxied\":false", _handler.Requests[0].Body);
     }
 
+    [Theory]
+    [InlineData("Added for Alice", true)]
+    [InlineData(" ", false)]
+    [InlineData(null, false)]
+    public async Task CreateRecord_SendsACommentOnlyWhenThereIsOne(string? comment, bool sent)
+    {
+        _handler.Reply("""{"success":true,"result":{"id":"r1","name":"example.com","content":"value","comment":"Added for Alice","created_on":"2026-01-02T03:04:05.123456Z"}}""");
+
+        var record = await Provider().CreateRecordAsync("z1", new DnsRecordDraft { Type = DnsRecordType.Txt, Name = "example.com", Value = "value", Comment = comment });
+
+        Assert.Equal("Added for Alice", record.Comment);
+        Assert.Equal(2026, record.CreatedOn?.Year);
+        Assert.Equal(sent, _handler.Requests[0].Body.Contains("\"comment\":", StringComparison.Ordinal));
+    }
+
     [Fact]
     public async Task DeleteRecord_EscapesTheIds()
     {

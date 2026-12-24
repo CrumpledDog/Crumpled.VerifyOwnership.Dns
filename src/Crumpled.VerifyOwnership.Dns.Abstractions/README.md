@@ -12,4 +12,6 @@ Implement `IDnsProvider` and register it from an Umbraco `IComposer`:
 builder.Services.AddTransient<IDnsProvider, MyDnsProvider>();
 ```
 
+Set `SupportsComments` to true if the DNS host can store a note against a record.
+
 A provider only reads and writes DNS records. The core package decides which records are verification records.

@@ -8,8 +8,17 @@ Branch from `develop/v1` as `feature/v1/<name>` or `hotfix/v1/<name>` and open a
 | `beta/v1` | beta prereleases |
 | `release/v1` | stable versions |
 
-Releases are made by running the "Build and Package" workflow by hand. Versions come from
-[Conventional Commits](https://www.conventionalcommits.org/).
+Releases are made by running the "Build and Package" workflow by hand, once per package. Publishing to nuget.org
+works from `release/v1`, or `beta/v1` for betas.
+
+## Versions
+
+Each package has its own version and tags (`abstractions-v1.0.0`, `cloudflare-v1.2.0`), calculated from
+[Conventional Commits](https://www.conventionalcommits.org/) that touch its folder under `src/`. A change outside
+those folders, such as a dependency range in `Directory.Packages.props`, releases nothing on its own: include a
+change in the package folder (a note in its README will do) in the same commit.
+
+The provider depends on the latest released Abstractions, so when both have changed, release Abstractions first.
 
 Before pushing:
 

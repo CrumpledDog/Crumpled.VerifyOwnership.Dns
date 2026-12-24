@@ -2,6 +2,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Microsoft.Extensions.Options;
 
 namespace Crumpled.VerifyOwnership.Dns.Cloudflare;
@@ -25,6 +26,8 @@ public class CloudflareDnsProvider : IDnsProvider
     public string DisplayName => "Cloudflare";
 
     public bool IsConfigured => !string.IsNullOrWhiteSpace(_options.CurrentValue.ApiToken);
+
+    public bool SupportsComments => true;
 
     public async Task<IReadOnlyList<DnsZone>> GetZonesAsync(CancellationToken cancellationToken = default)
     {
@@ -52,14 +55,18 @@ public class CloudflareDnsProvider : IDnsProvider
 
     public async Task<DnsRecord> CreateRecordAsync(string zoneId, DnsRecordDraft record, CancellationToken cancellationToken = default)
     {
-        var body = new
+        var body = new Dictionary<string, object>
         {
-            type = TypeName(record.Type),
-            name = record.Name,
-            content = record.Type == DnsRecordType.Txt ? Quote(record.Value) : record.Value,
-            ttl = 1, // Cloudflare's "automatic"
-            proxied = false,
+            ["type"] = TypeName(record.Type),
+            ["name"] = record.Name,
+            ["content"] = record.Type == DnsRecordType.Txt ? Quote(record.Value) : record.Value,
+            ["ttl"] = 1, // Cloudflare's "automatic"
+            ["proxied"] = false,
         };
+        if (!string.IsNullOrWhiteSpace(record.Comment))
+        {
+            body["comment"] = record.Comment.Trim();
+        }
 
         using var request = new HttpRequestMessage(HttpMethod.Post, RecordsPath(zoneId)) { Content = JsonContent.Create(body, options: Json) };
         var response = await SendAsync<RecordResult>(request, cancellationToken);
@@ -88,6 +95,8 @@ public class CloudflareDnsProvider : IDnsProvider
         Type = type,
         Name = result.Name.TrimEnd('.'),
         Value = type == DnsRecordType.Txt ? Unquote(result.Content) : result.Content.TrimEnd('.'),
+        Comment = string.IsNullOrWhiteSpace(result.Comment) ? null : result.Comment,
+        CreatedOn = result.CreatedOn,
     };
 
     private static string Quote(string value) =>
@@ -202,5 +211,5 @@ public class CloudflareDnsProvider : IDnsProvider
 
     private sealed record ZoneResult(string Id, string Name);
 
-    private sealed record RecordResult(string Id, string Name, string Content);
+    private sealed record RecordResult(string Id, string Name, string Content, string? Comment = null, [property: JsonPropertyName("created_on")] DateTimeOffset? CreatedOn = null);
 }

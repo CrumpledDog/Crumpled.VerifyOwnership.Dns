@@ -19,11 +19,15 @@ Umbraco one. One `net10.0` build serves Umbraco 17, 18 and 19, and CI installs t
 each. Supporting a new Umbraco major means widening the `Umbraco.Cms.Core` range in `Directory.Packages.props`
 and adding it to the CI matrix.
 
+Releasing for a new Umbraco major needs a change in the provider's folder too, or no version is produced.
+
 The core package keeps its own reference to Abstractions on each of its branch lines. A breaking change to
 `IDnsProvider` is a new major of these packages and needs a core release to match.
 
 ## Rules
 
+- Each package is versioned on its own, from the commits that touch its folder (see CONTRIBUTING.md). Keep a commit
+  to one package where possible, and never pass `PackageVersion` to `dotnet`.
 - Providers only read and write DNS. Which records are verification records is the core package's decision.
 - Credentials are never logged, returned or put in an exception message.
 - A new option needs the property, an entry in `appsettings-schema.*.json` and a row in the README table.

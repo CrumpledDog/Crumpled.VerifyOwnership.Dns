@@ -18,6 +18,12 @@ public interface IDnsProvider
     /// <summary>False when the settings needed to call the DNS host are missing.</summary>
     bool IsConfigured { get; }
 
+    /// <summary>
+    /// Whether the DNS host can store a note against a record. A provider that can't leaves this false and ignores
+    /// <see cref="DnsRecordDraft.Comment"/>.
+    /// </summary>
+    bool SupportsComments => false;
+
     /// <summary>The domains this provider may manage.</summary>
     Task<IReadOnlyList<DnsZone>> GetZonesAsync(CancellationToken cancellationToken = default);
 

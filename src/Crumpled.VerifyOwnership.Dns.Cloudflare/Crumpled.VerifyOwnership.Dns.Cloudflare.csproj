@@ -29,9 +29,10 @@
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageVersion>$(PackageVersion)</PackageVersion>
-    <Version>$(PackageVersion)</Version>
-    <InformationalVersion>$(PackageVersion)</InformationalVersion>
+    <!-- Each package has its own version, so never pass PackageVersion on the command line: it would apply to both. -->
+    <PackageVersion>$(CloudflareVersion)</PackageVersion>
+    <Version>$(CloudflareVersion)</Version>
+    <InformationalVersion>$(CloudflareVersion)</InformationalVersion>
   </PropertyGroup>
 
   <!-- Central package management - no versions -->
@@ -71,5 +72,11 @@
 
 
   <Import Project="NuGetReadme.targets" />
+
+  <!-- Release configuration, not package content -->
+  <ItemGroup>
+    <Content Remove="package.json" />
+    <None Remove="package.json;.releaserc" />
+  </ItemGroup>
 
 </Project>
