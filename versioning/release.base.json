@@ -86,6 +86,7 @@
     [
       "@semantic-release/exec",
       {
+        "shell": "bash",
         "verifyReleaseCmd": "echo ${nextRelease.version} > \"$VERSION_FILE\""
       }
     ]
