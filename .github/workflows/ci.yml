@@ -313,11 +313,19 @@ jobs:
         retention-days: 3
 
   test-packages:
-    name: Test Packed NuGet Packages Standalone
+    name: Test Packed NuGet Packages on Umbraco ${{ matrix.umbraco }}
     runs-on: ubuntu-latest
     if: ${{ github.actor != 'nektos/act' }}
     needs: [setup, build]
     timeout-minutes: 10
+    # The packages are built once, against the oldest supported Umbraco, so prove they install on every major.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { umbraco: "17.8.3", tfm: "net10.0", sdk: "10.0.100" }
+          - { umbraco: "18.3.3", tfm: "net10.0", sdk: "10.0.100" }
+          - { umbraco: "19.0.0", tfm: "net11.0", sdk: "11.0.100" }
     steps:
     - uses: actions/checkout@v5
 
@@ -386,6 +394,14 @@ jobs:
           rm -rf "$HOME/.nuget/packages/$id/$version"
         done
 
+    - name: Point the demo site at Umbraco ${{ matrix.umbraco }}
+      shell: bash
+      env:
+        UMBRACO: ${{ matrix.umbraco }}
+        TFM: ${{ matrix.tfm }}
+        SDK: ${{ matrix.sdk }}
+      run: .github/scripts/use-umbraco-version.sh "$UMBRACO" "$TFM" "$SDK"
+
     - name: Replace ProjectReference with PackageReference
       working-directory: ${{ env.PATH_TO_TESTSITE }}
       shell: bash
@@ -422,7 +438,7 @@ jobs:
       if: failure()
       uses: actions/upload-artifact@v7
       with:
-        name: package-test-logs
+        name: package-test-logs-${{ matrix.umbraco }}
         path: |
           app.log
           app-errors.log

@@ -1,58 +1,34 @@
-# Crumpled.VerifyOwnership.Dns.Cloudflare
+# Crumpled.VerifyOwnership.Dns
 
-TODO: one paragraph describing what this package does and why it exists.
+DNS providers for [Crumpled.VerifyOwnership](https://github.com/CrumpledDog/Crumpled.VerifyOwnership). With a
+provider installed, the Verify Ownership dashboard can add and remove the DNS records Google Search Console and
+Bing Webmaster Tools use to verify a domain.
 
-![](https://raw.githubusercontent.com/CrumpledDog/Crumpled.VerifyOwnership.Dns.Cloudflare/develop/v1/icons/icon.png)
+| Package | Purpose |
+|---|---|
+| `Crumpled.VerifyOwnership.Dns.Cloudflare` | Cloudflare DNS |
+| `Crumpled.VerifyOwnership.Dns.Abstractions` | The interface providers implement |
 
-[![Build](https://github.com/CrumpledDog/Crumpled.VerifyOwnership.Dns.Cloudflare/actions/workflows/ci.yml/badge.svg?branch=develop/v1)](https://github.com/CrumpledDog/Crumpled.VerifyOwnership.Dns.Cloudflare/actions/workflows/ci.yml) [![NuGet](https://img.shields.io/nuget/vpre/Crumpled.VerifyOwnership.Dns.Cloudflare.svg)](https://www.nuget.org/packages/Crumpled.VerifyOwnership.Dns.Cloudflare) [![Downloads](https://img.shields.io/nuget/dt/Crumpled.VerifyOwnership.Dns.Cloudflare.svg)](https://www.nuget.org/packages/Crumpled.VerifyOwnership.Dns.Cloudflare)
+Providers support Umbraco 17, 18 and 19 and are versioned on their own, not in step with the core package.
 
-## Installation
+## Cloudflare
 
 ```bash
 dotnet add package Crumpled.VerifyOwnership.Dns.Cloudflare
 ```
 
-TODO: describe configuration, e.g.:
-
-```json
-{
-  "Crumpled": {
-    "VerifyOwnershipDnsCloudflare": {
-      "Enabled": true
-    }
-  }
-}
-```
-
-(keep `src/<PackageName>/appsettings-schema.<PackageName>.json` in step with this section - that file is the placeholder settings schema shipped in the package)
-
-## How it works
-
-TODO.
-
-## Requirements
-
-Each Umbraco major has its own package version line, so pick the one that matches your site:
-
-| Package version | Umbraco CMS | Branch |
-|---|---|---|
-| `1.x` | 17 | `release/v1` |
-| `2.x` | 19 | `release/v2` |
+Create a Cloudflare API token with **Zone: Read** and **DNS: Edit**, limited to the zones you want to manage,
+and give it to the site as a user secret or environment variable:
 
 ```bash
-# Umbraco 17
-dotnet add package Crumpled.VerifyOwnership.Dns.Cloudflare --version "1.*"
-
-# Umbraco 19
-dotnet add package Crumpled.VerifyOwnership.Dns.Cloudflare --version "2.*"
+dotnet user-secrets set "Crumpled:VerifyOwnership:Dns:Cloudflare:ApiToken" "<token>"
 ```
 
-TODO: delete the `2.x` row (and the Umbraco 19 command) until a `develop/v2` line actually exists.
+| Setting (`Crumpled:VerifyOwnership:Dns:Cloudflare`) | Default | Purpose |
+|---|---|---|
+| `ApiToken` | none | Required. |
+| `Zones` | every zone the token can see | Domain names to limit the provider to. |
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/CrumpledDog/Crumpled.VerifyOwnership.Dns.Cloudflare/blob/HEAD/CONTRIBUTING.md) for the branching strategy and formatting requirements.
-
-## License
-
-[MIT](https://github.com/CrumpledDog/Crumpled.VerifyOwnership.Dns.Cloudflare/blob/HEAD/LICENSE)
+Branch from `develop/v1` and open a pull request. See [CONTRIBUTING.md](https://github.com/CrumpledDog/Crumpled.VerifyOwnership.Dns/blob/HEAD/CONTRIBUTING.md).
