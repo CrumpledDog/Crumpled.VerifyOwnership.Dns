@@ -1,0 +1,7 @@
+{
+  "id": "Crumpled.VerifyOwnership.Dns.Cloudflare",
+  "name": "Crumpled.VerifyOwnership.Dns.Cloudflare",
+  "version": "0.0.0",
+  "allowTelemetry": true,
+  "extensions": []
+}

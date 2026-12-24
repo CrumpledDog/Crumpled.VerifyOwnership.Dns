@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".github/workflows/release.yml" />
+    <File Path=".github/workflows/ci.yml" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="src/Crumpled.VerifyOwnership.Dns.Abstractions/Crumpled.VerifyOwnership.Dns.Abstractions.csproj" />
+  <Project Path="src/Crumpled.VerifyOwnership.Dns.Cloudflare/Crumpled.VerifyOwnership.Dns.Cloudflare.csproj" />
+  <Project Path="src/Crumpled.VerifyOwnership.Dns.Cloudflare.DemoSite/Crumpled.VerifyOwnership.Dns.Cloudflare.DemoSite.csproj" />
+  <Project Path="tests/Crumpled.VerifyOwnership.Dns.Cloudflare.Tests/Crumpled.VerifyOwnership.Dns.Cloudflare.Tests.csproj" />
+</Solution>

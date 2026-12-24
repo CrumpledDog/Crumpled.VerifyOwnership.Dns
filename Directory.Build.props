@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <!-- One net10.0 build serves every supported Umbraco major. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- NU1507: multiple package sources under central package management (fires for anyone with more than one feed).
+         NU1902/NU1903: transitive vulnerability advisories we cannot fix from here. -->
+    <NoWarn>$(NoWarn);NU1507;NU1902;NU1903</NoWarn>
+  </PropertyGroup>
+</Project>

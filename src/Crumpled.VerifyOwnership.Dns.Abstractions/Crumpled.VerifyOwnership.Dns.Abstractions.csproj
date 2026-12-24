@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The contract shared by Crumpled.VerifyOwnership and its DNS providers. Deliberately has no Umbraco
+       dependency, so it never needs a new release for a new Umbraco major. -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Crumpled.VerifyOwnership.Dns</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <DebugType>portable</DebugType>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>Crumpled.VerifyOwnership.Dns.Abstractions</PackageId>
+    <Title>Crumpled Verify Ownership - DNS provider contract</Title>
+    <Description>The interface a DNS provider implements to work with Crumpled.VerifyOwnership.</Description>
+    <PackageTags>umbraco dns verification</PackageTags>
+    <Authors>Crumpled Dog</Authors>
+    <PackageProjectUrl>https://github.com/CrumpledDog/Crumpled.VerifyOwnership.Dns</PackageProjectUrl>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <Version>$(PackageVersion)</Version>
+    <InformationalVersion>$(PackageVersion)</InformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="" />
+    <None Include="../../icons/icon.png" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>

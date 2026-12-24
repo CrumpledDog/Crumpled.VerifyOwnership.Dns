@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- No Client: serve wwwroot/umbraco-package.json from App_Plugins so Umbraco discovers the package -->
+    <StaticWebAssetBasePath>App_Plugins/Crumpled.VerifyOwnership.Dns.Cloudflare</StaticWebAssetBasePath>
+    <NoWarn>$(NoWarn);NU5118</NoWarn>
+
+    <!-- Symbol file configuration -->
+    <DebugType>portable</DebugType>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+
+    <!-- Deterministic build configuration -->
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>Crumpled.VerifyOwnership.Dns.Cloudflare</PackageId>
+    <Product>Crumpled.VerifyOwnership.Dns.Cloudflare</Product>
+    <Title>Crumpled Verify Ownership - Cloudflare DNS</Title>
+    <Description>Cloudflare DNS provider for Crumpled.VerifyOwnership: add and remove Google and Bing DNS verification records from the Umbraco backoffice.</Description>
+    <PackageTags>umbraco umbraco-marketplace cloudflare dns google search console bing verification</PackageTags>
+    <RootNamespace>Crumpled.VerifyOwnership.Dns.Cloudflare</RootNamespace>
+    <Authors>Crumpled Dog</Authors>
+    <PackageProjectUrl>https://github.com/CrumpledDog/Crumpled.VerifyOwnership.Dns</PackageProjectUrl>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageVersion>$(PackageVersion)</PackageVersion>
+    <Version>$(PackageVersion)</Version>
+    <InformationalVersion>$(PackageVersion)</InformationalVersion>
+  </PropertyGroup>
+
+  <!-- Central package management - no versions -->
+  <ItemGroup>
+    <!-- One build serves every supported Umbraco major, so this is only the core package and its range is wide. -->
+    <PackageReference Include="Umbraco.Cms.Core" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <None Include="../../LICENSE" Pack="true" PackagePath="" />
+    <None Include="../../icons/icon.png" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Crumpled.VerifyOwnership.Dns.Abstractions\Crumpled.VerifyOwnership.Dns.Abstractions.csproj" />
+  </ItemGroup>
+
+  <!-- appsettings schema for the package's options: packed at the package root and registered with Umbraco via buildTransitive -->
+  <ItemGroup>
+    <Content Remove="appsettings-schema.Crumpled.VerifyOwnership.Dns.Cloudflare.json" />
+    <Content Include="buildTransitive/**" PackagePath="buildTransitive" />
+    <None Include="appsettings-schema.Crumpled.VerifyOwnership.Dns.Cloudflare.json" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>Crumpled.VerifyOwnership.Dns.Cloudflare.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\" />
+  </ItemGroup>
+
+
+  <Import Project="NuGetReadme.targets" />
+
+</Project>
