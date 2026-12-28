@@ -1,5 +1,7 @@
 # Crumpled.VerifyOwnership.Dns.Abstractions
 
+![](https://raw.githubusercontent.com/CrumpledDog/Crumpled.VerifyOwnership.Dns/develop/v1/icons/icon-dns-abstractions.svg)
+
 The interface a DNS provider implements to work with
 [Crumpled.VerifyOwnership](https://github.com/CrumpledDog/Crumpled.VerifyOwnership). Sites don't install this
 directly: it arrives with the core package and with each provider.

@@ -4,10 +4,10 @@ DNS providers for [Crumpled.VerifyOwnership](https://github.com/CrumpledDog/Crum
 provider installed, the Verify Ownership dashboard can add and remove the DNS records Google Search Console and
 Bing Webmaster Tools use to verify a domain.
 
-| Package | Purpose |
-|---|---|
-| `Crumpled.VerifyOwnership.Dns.Cloudflare` | Cloudflare DNS |
-| `Crumpled.VerifyOwnership.Dns.Abstractions` | The interface providers implement |
+| | Package | Purpose |
+|---|---|---|
+| ![](https://raw.githubusercontent.com/CrumpledDog/Crumpled.VerifyOwnership.Dns/develop/v1/icons/icon-dns-cloudflare.svg) | `Crumpled.VerifyOwnership.Dns.Cloudflare` | Cloudflare DNS |
+| ![](https://raw.githubusercontent.com/CrumpledDog/Crumpled.VerifyOwnership.Dns/develop/v1/icons/icon-dns-abstractions.svg) | `Crumpled.VerifyOwnership.Dns.Abstractions` | The interface providers implement |
 
 Providers support Umbraco 17, 18 and 19 and each have their own version: neither follows the other, nor the core package.
 
