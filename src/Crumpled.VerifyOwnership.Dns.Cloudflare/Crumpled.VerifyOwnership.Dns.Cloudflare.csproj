@@ -28,6 +28,7 @@
     <PackageProjectUrl>https://github.com/CrumpledDog/Crumpled.VerifyOwnership.Dns</PackageProjectUrl>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <NuGetReadmeSource>$(MSBuildProjectDirectory)/README.md</NuGetReadmeSource>
     <PackageIcon>icon-dns-cloudflare.png</PackageIcon>
     <!-- Each package has its own version, so never pass PackageVersion on the command line: it would apply to both. -->
     <PackageVersion>$(CloudflareVersion)</PackageVersion>
