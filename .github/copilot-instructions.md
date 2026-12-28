@@ -30,6 +30,8 @@ The core package keeps its own reference to Abstractions on each of its branch l
   to one package where possible, and never pass `PackageVersion` to `dotnet`.
 - Providers only read and write DNS. Which records are verification records is the core package's decision.
 - Credentials are never logged, returned or put in an exception message.
+- Each provider has its own README and its own pair of Marketplace files, suffixed with its package id in lowercase
+  (see CONTRIBUTING.md). The root README only lists the packages.
 - A new option needs the property, an entry in `appsettings-schema.*.json` and a row in the README table.
 - `dotnet format --verify-no-changes` must pass.
 - Never commit straight to `develop/v1`; use `feature/v1/<name>` and a pull request.

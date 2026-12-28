@@ -20,7 +20,17 @@ change in the package folder (a note in its README will do) in the same commit.
 
 The provider depends on the latest released Abstractions, so when both have changed, release Abstractions first.
 
-Before pushing:
+## Umbraco Marketplace
+
+Each provider has its own listing, read from two files in the repository root named after its package id in lowercase:
+
+- `umbraco-marketplace-<package id>.json`: written by hand.
+- `umbraco-marketplace-readme-<package id>.md`: generated from the provider's own `README.md` by `dotnet pack`. Commit it.
+
+Give only providers the `umbraco-marketplace` package tag. Abstractions isn't installed directly, so it isn't listed.
+
+## Before pushing
+
 
 ```bash
 dotnet test

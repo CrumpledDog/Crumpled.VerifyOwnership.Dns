@@ -14,7 +14,8 @@
     - the readme packed into the NuGet package (and so shown on nuget.org) has its badge lines removed
       ([![alt](badge)](link) ...): nuget.org already shows the version and downloads, and the repo's build status
       means nothing to someone reading the package page;
-    - umbraco-marketplace-readme.md, written next to umbraco-marketplace.json in the repo root, keeps the badges.
+    - umbraco-marketplace-readme-<package id>.md, written next to umbraco-marketplace-<package id>.json in the repo
+      root (package id in lowercase), keeps the badges.
       The Umbraco Marketplace shows that file in place of the packed readme when it finds it. It is only rewritten
       when its content changes, and has to be committed: the Marketplace reads it from the repository. A build
       warning is raised when it had to be rewritten, as a reminder to commit it (CI commits it on push builds).
@@ -83,7 +84,7 @@
       <NuGetReadmeSource Condition="'$(NuGetReadmeSource)' == ''">$(MSBuildProjectDirectory)/../../README.md</NuGetReadmeSource>
       <RepositoryBlobUrl Condition="'$(RepositoryBlobUrl)' == '' And '$(PackageProjectUrl)' != ''">$(PackageProjectUrl.TrimEnd('/'))/blob/HEAD</RepositoryBlobUrl>
       <NuGetReadmeOutput>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)nuget-readme/README.md</NuGetReadmeOutput>
-      <MarketplaceReadmeOutput Condition="'$(MarketplaceReadmeOutput)' == '' And '$(DisableMarketplaceReadme)' != 'true'">$(MSBuildProjectDirectory)/../../umbraco-marketplace-readme.md</MarketplaceReadmeOutput>
+      <MarketplaceReadmeOutput Condition="'$(MarketplaceReadmeOutput)' == '' And '$(DisableMarketplaceReadme)' != 'true'">$(MSBuildProjectDirectory)/../../umbraco-marketplace-readme-$(PackageId.ToLowerInvariant()).md</MarketplaceReadmeOutput>
     </PropertyGroup>
     <ConvertReadmeForNuGet InputFile="$(NuGetReadmeSource)" OutputFile="$(NuGetReadmeOutput)" StripBadges="true" RepositoryBlobUrl="$(RepositoryBlobUrl)" />
     <ConvertReadmeForNuGet Condition="'$(MarketplaceReadmeOutput)' != '' And '$(DisableMarketplaceReadme)' != 'true'" InputFile="$(NuGetReadmeSource)" OutputFile="$(MarketplaceReadmeOutput)" StripBadges="false" WarnWhenUpdated="true" RepositoryBlobUrl="$(RepositoryBlobUrl)" />

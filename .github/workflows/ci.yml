@@ -184,15 +184,16 @@ jobs:
           dotnet pack "$proj" --configuration Release -o artifacts/nuget /p:AbstractionsVersion=${{ needs.setup.outputs.semver }} /p:CloudflareVersion=${{ needs.setup.outputs.semver }} /p:FileVersion=${{ steps.update-version.outputs.file-version }}
         done
 
-    # Packing regenerates umbraco-marketplace-readme.md from README.md. The Umbraco Marketplace reads that file from
-    # the repository, so a stale committed copy would publish an out-of-date listing. This job stays read-only (it
+    # Packing regenerates umbraco-marketplace-readme-<package id>.md from each package's README.md. The Umbraco
+    # Marketplace reads those files from the repository, so a stale committed copy would publish an out-of-date listing. This job stays read-only (it
     # runs the project's build and tests), so a stale file only raises a warning here and is handed to the
     # commit-marketplace-readme job below, which commits it on push builds.
     - name: Check the Marketplace readme
       run: |
-        if [ -n "$(git status --porcelain -- umbraco-marketplace-readme.md)" ]; then
-          echo "::warning::umbraco-marketplace-readme.md is out of date. Run 'dotnet pack' locally and commit the regenerated file."
-          git diff -- umbraco-marketplace-readme.md
+        if [ -n "$(git status --porcelain -- 'umbraco-marketplace-readme-*.md')" ]; then
+          echo "::warning::A Marketplace readme is out of date. Run 'dotnet pack' locally and commit the regenerated file."
+          git status --short -- 'umbraco-marketplace-readme-*.md'
+          git diff -- 'umbraco-marketplace-readme-*.md'
         fi
 
     # Always uploaded (stale or not) so the commit-marketplace-readme job can download it unconditionally and a
@@ -201,7 +202,8 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: marketplace-readme
-        path: umbraco-marketplace-readme.md
+        path: umbraco-marketplace-readme-*.md
+        if-no-files-found: error
         retention-days: 1
 
     - name: Upload NuGet Packages for Testing
@@ -397,14 +399,14 @@ jobs:
           BRANCH_NAME: ${{ github.ref_name }}
           RUNNER_TEMP_DIR: ${{ runner.temp }}
         run: |
-          cp "$RUNNER_TEMP_DIR/marketplace-readme/umbraco-marketplace-readme.md" umbraco-marketplace-readme.md
-          if [ -z "$(git status --porcelain -- umbraco-marketplace-readme.md)" ]; then
+          cp "$RUNNER_TEMP_DIR"/marketplace-readme/umbraco-marketplace-readme-*.md .
+          if [ -z "$(git status --porcelain -- 'umbraco-marketplace-readme-*.md')" ]; then
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add umbraco-marketplace-readme.md
-          git commit -m "chore: regenerate umbraco-marketplace-readme.md [skip ci]"
+          git add -- 'umbraco-marketplace-readme-*.md'
+          git commit -m "chore: regenerate the Marketplace readmes [skip ci]"
           # The push uses GITHUB_TOKEN, so it does not trigger another run. If it is rejected (the branch moved on),
           # fail loudly rather than leave a stale listing: the newer push's own build will handle it.
           git push origin "HEAD:refs/heads/$BRANCH_NAME"
